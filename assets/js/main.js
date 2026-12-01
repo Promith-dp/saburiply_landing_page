@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // Google Apps Script Web App URL (Deploy → Web app → copy the /exec URL)
-  const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxKiac8s-gs6Rxhvvi2FgPh7cz94kAzagnBsddNRSaRozsnaj5zzet-78_a1jMOmCStig/exec';
+  const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwcOn1Pu28U4I6HDWgXlfEkhWx7dw9aCziq6Psi0Vat1UX36-YQ3SIQn7C3M_fK7RG2dw/exec';
 
   if (enquiryForm) {
     enquiryForm.addEventListener('submit', function (e) {
