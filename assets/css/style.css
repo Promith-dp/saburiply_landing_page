@@ -2555,9 +2555,140 @@ textarea.form-control {
 }
 
 @media (max-width: 768px) {
+  /* ==========================================================================
+     HERO SECTION (Mobile Layout: Original banner slider first, content below)
+     ========================================================================== */
+  .hero-section {
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+  }
+
+  /* 1. Original Banner Image Slider on TOP */
+  .hero-bg-slider {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: clamp(230px, 60vw, 340px) !important;
+    z-index: 1;
+    order: 1;
+    margin: 0 !important;
+
+  }
+
+  .hero-bg-slider .slick-list,
+  .hero-bg-slider .slick-track {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .hero-bg-slider .slick-slide {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .hero-bg-slider .slick-slide > div {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .hero-bg-slide {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-slide img {
+    position: absolute;
+    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: right !important;
+    display: block;
+  }
+
+  /* Hide dark overlay over banner image on mobile so original image shows clearly */
+  .hero-overlay {
+    display: none !important;
+  }
+
+  .hero-bg-slider .slick-dots {
+    bottom: 10px;
+    z-index: 5;
+  }
+
+  /* 2. Banner Content shown AFTER (below) the image */
+  .hero-section .site-container {
+    order: 2;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 28px 16px 36px 16px;
+    background-color: #ffffff;
+  }
+
+  .hero-inner {
+    min-height: auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
   .hero-title {
-    font-size: 2.125rem;
-    /* 34px */
+    font-size: 1.65rem;
+    line-height: 1.25;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+  }
+
+  .hero-subtitle {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    color: var(--text-body);
+  }
+
+  .hero-action {
+    margin-bottom: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-features {
+    margin-top: 6px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 18px;
+  }
+
+  .hero-feature-item {
+    flex: 0 1 auto;
+  }
+
+  .hero-feature-text {
+    color: var(--text-dark);
+  }
+
+  .hero-feature-icon img {
+    filter: brightness(0) saturate(100%) invert(21%) sepia(87%) saturate(3364%) hue-rotate(345deg) brightness(87%) contrast(93%);
   }
 
   .section-title {
@@ -2565,8 +2696,47 @@ textarea.form-control {
     /* 30px */
   }
 
+  /* Disable Product Slider on Mobile: Display products stacked vertically (one after another) */
   .products-slider-wrap {
-    padding: 0 5px;
+    padding: 0;
+  }
+
+  .products-slider-wrap .slick-prev-arrow,
+  .products-slider-wrap .slick-next-arrow {
+    display: none !important;
+  }
+
+  .products-slider {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .products-slider .product-slide {
+    padding: 0;
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  .products-slider .product-card {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0;
+  }
+
+  .products-slider .product-card:hover {
+    transform: none;
+  }
+
+  .products-slider .product-desc {
+    min-height: auto;
+  }
+
+  .products-slider .product-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 10px;
   }
 
   .counter-grid,
@@ -2646,15 +2816,16 @@ textarea.form-control {
   }
 
   .hero-section {
-    padding: 40px 0 55px 0;
+    padding: 0 !important;
   }
 
   .hero-overlay {
-    background: linear-gradient(180deg, rgb(18 18 18 / 40%) 0%, rgb(18 18 18 / 39%) 100%);
+    display: none !important;
   }
 
   .hero-bg-slider .slick-dots {
-    bottom: 14px;
+    bottom: 10px;
+    display: none !important;
   }
 
   .hero-content {
